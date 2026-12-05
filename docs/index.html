@@ -59,9 +59,9 @@
     background: var(--accent-soft); color: var(--accent); font-weight: 700; display: grid; place-items: center; font-size: 15px;
   }
   .price { max-width: 460px; margin: 0 auto; text-align: center; }
-  .price .amount { font-size: 56px; font-weight: 700; letter-spacing: -0.03em; }
-  .price ul { list-style: none; padding: 0; margin: 12px 0 24px; color: var(--muted); }
-  .price li { padding: 4px 0; }
+  .price > p:first-child { color: var(--muted); margin: 0 0 20px; }
+  .price .fineprint a { color: var(--accent); }
+  [hidden] { display: none !important; }
   details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; margin: 0 auto 10px; max-width: 760px; }
   summary { cursor: pointer; font-weight: 600; }
   details p { color: var(--muted); margin: 10px 0 0; }
@@ -77,10 +77,10 @@
     <h1>Paneshift</h1>
     <p class="tagline">Windows-style Alt-Tab for Mac. <kbd>⌘</kbd> <kbd>Tab</kbd> between every window, with live previews, in an app that weighs almost nothing.</p>
     <div class="buttons">
-      <a class="button primary" href="https://github.com/lmai5/paneshift/releases/latest/download/Paneshift.zip">Download free trial</a>
-      <a class="button" href="#buy">Buy – $1.99</a>
+      <a class="button primary" href="https://github.com/lmai5/paneshift/releases/latest/download/Paneshift.zip">Download free</a>
+      <a class="button kofi" href="#support" hidden>Support with a coffee</a>
     </div>
-    <p class="fineprint">14 days free · macOS 14 or later · Apple Silicon and Intel</p>
+    <p class="fineprint">Free · macOS 14 or later · Apple Silicon and Intel</p>
   </header>
 
   <div class="hero">
@@ -94,8 +94,8 @@
       <div class="card"><h3>Live previews</h3><p>See what's in each window before you switch. Previews appear together, without flicker.</p></div>
       <div class="card"><h3>Feather-light</h3><p>About 10 MB of memory while idle and no CPU use until you press <kbd>⌘</kbd> <kbd>Tab</kbd>.</p></div>
       <div class="card"><h3>Keyboard and mouse</h3><p>Tab, Shift+Tab or the arrow keys to move; point at a tile to select it; release <kbd>⌘</kbd> to switch.</p></div>
-      <div class="card"><h3>Close and quit from the switcher</h3><p>Click the ✕ or press <kbd>⌘</kbd> <kbd>W</kbd> to close a window, <kbd>⌘</kbd> <kbd>Q</kbd> to quit its app. Closing an app's last window quits it too, like on Windows; you can turn that off.</p></div>
-      <div class="card"><h3>Nothing left behind</h3><p>Apps still running without a window get their own tile, so you can reopen or quit them in one keystroke.</p></div>
+      <div class="card"><h3>Close and quit from the switcher</h3><p>Click the ✕ or press <kbd>⌘</kbd> <kbd>W</kbd> to close a window, <kbd>⌘</kbd> <kbd>Q</kbd> to quit its app. Closing an app's last window leaves the app running, so you can switch to it or quit it from its tile.</p></div>
+      <div class="card"><h3>Nothing left behind</h3><p>Apps still running without a window get their own tile, so you can switch to or quit them in one keystroke.</p></div>
       <div class="card"><h3>Built for lots of windows</h3><p>Tiles shrink to fit, then the grid scrolls and follows your selection.</p></div>
       <div class="card"><h3>Private by design</h3><p>Previews stay in memory while the switcher is open. Nothing is saved or sent anywhere.</p></div>
     </div>
@@ -111,16 +111,13 @@
     </ol>
   </section>
 
-  <section id="buy">
-    <h2>Simple pricing</h2>
+  <section id="support">
+    <span id="buy"></span>
+    <h2>Free, with a tip jar</h2>
     <div class="price card">
-      <div class="amount">$1.99</div>
-      <ul>
-        <li>One-time payment, no subscription</li>
-        <li>Try everything free for 14 days first</li>
-        <li>License key by email; paste it into Paneshift</li>
-      </ul>
-      <a id="checkout" class="button primary" href="#buy" aria-disabled="true">Checkout opens soon</a>
+      <p>Paneshift is free, with no trial, no license key and no ads. If it saves you time every day, a coffee helps keep it maintained.</p>
+      <a class="button primary kofi" href="#support" hidden>Support Paneshift on Ko-fi</a>
+      <p class="fineprint">Using an older version that asks for a license? <a href="https://github.com/lmai5/paneshift/releases/latest/download/Paneshift.zip">Download the latest</a>; it's free.</p>
     </div>
   </section>
 
@@ -129,21 +126,24 @@
     <details><summary>Which Macs does it run on?</summary><p>macOS 14 Sonoma or later, on Apple Silicon and Intel Macs.</p></details>
     <details><summary>Why does it need Accessibility and Screen Recording?</summary><p>Accessibility lets Paneshift catch <kbd>⌘</kbd> <kbd>Tab</kbd> and bring the window you pick to the front. Screen Recording is only used to draw the window previews; the snapshots stay in memory and are never saved or uploaded. You can skip it and use app icons instead.</p></details>
     <details><summary>Can I get the normal macOS switcher back?</summary><p>Any time: untick "Windows-style Cmd+Tab" in Paneshift's menu-bar menu, or quit Paneshift. macOS's own switcher returns immediately.</p></details>
-    <details><summary>What happens when the trial ends?</summary><p><kbd>⌘</kbd> <kbd>Tab</kbd> goes back to the macOS default until you enter a license key. Your settings are kept.</p></details>
-    <details><summary>Does it phone home?</summary><p>Only to check your license key with Lemon Squeezy, our payment provider: once when you enter it and about once a week after that. Being offline never locks you out.</p></details>
+    <details><summary>Is it really free?</summary><p>Yes, every feature, with no time limit. Donations are optional.</p></details>
+    <details><summary>Does it phone home?</summary><p>No. Paneshift makes no network requests at all.</p></details>
     <details><summary>How do I get help?</summary><p>Open an issue on <a href="https://github.com/lmai5/paneshift/issues">GitHub</a>.</p></details>
   </section>
 
   <footer>© 2026 Paneshift · <a href="https://github.com/lmai5/paneshift/releases">Release notes</a> · <a href="https://github.com/lmai5/paneshift/issues">Support</a></footer>
 </div>
 <script>
-  // Paste the Lemon Squeezy checkout link here to open sales; the app's Buy button points to this section.
-  const CHECKOUT_URL = "";
-  if (CHECKOUT_URL) {
-    const button = document.getElementById("checkout");
-    button.href = CHECKOUT_URL;
-    button.textContent = "Buy Paneshift – $1.99";
-    button.removeAttribute("aria-disabled");
+  // Paste the Ko-fi page link here (e.g. "https://ko-fi.com/yourname") to show the donate buttons.
+  // The app's "Support Paneshift…" menu item opens this page's #support section.
+  const KOFI_URL = "";
+  if (KOFI_URL) {
+    for (const button of document.querySelectorAll(".kofi")) {
+      button.href = KOFI_URL;
+      button.target = "_blank";
+      button.rel = "noopener";
+      button.hidden = false;
+    }
   }
 </script>
 </body>
