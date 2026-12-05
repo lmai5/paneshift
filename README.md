@@ -28,5 +28,5 @@ Free, with no trial or license key. If it's useful to you, you can support it fr
 ## Support
 Found a bug or have a request? [Open an issue](https://github.com/lmai5/paneshift/issues).
 
-This repository hosts releases and the website; Paneshift's source code is not public.
+This repository hosts releases and the website. Paneshift is open source (MIT): [lmai5/paneshift-src](https://github.com/lmai5/paneshift-src).
 © 2026 Paneshift. All rights reserved.
